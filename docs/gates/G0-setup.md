@@ -18,10 +18,10 @@ status: active
 
 Each box needs a proof link (file, ledger row, run, PR) before it is ticked.
 
-- [ ] `uv run pytest` passes locally.  
-  proof: 
-- [ ] CI is green on GitHub.  
-  proof: 
+- [x] `uv run pytest` passes locally.  
+  proof: setup session, commit 8e98d14: 2 passed, 7 skipped (stubs)
+- [x] CI is green on GitHub.  
+  proof: [CI run 47818710744](https://github.com/yazanalkamal/card-fraud-detection-system/actions/runs/47818710744)
 - [ ] GCP project exists and the budget alert is on.  
   proof: 
 - [ ] Data is in `data/raw/` and the fingerprint check passes.  
