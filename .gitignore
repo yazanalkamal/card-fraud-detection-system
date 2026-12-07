@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Data and outputs (never in git)
+data/*
+!data/.gitkeep
+artifacts/*
+!artifacts/.gitkeep
+mlruns/
+mlflow.db
+checkpoints/
+*.parquet
+*.safetensors
+*.pt
+*.ckpt
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+
+# Secrets
+.env
+*.env
+*.pem
+*key*.json
+credentials*.json
+
+# Obsidian (keep vault config out, keep notes in)
+docs/.obsidian/workspace*.json
+docs/.obsidian/cache
+.trash/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db

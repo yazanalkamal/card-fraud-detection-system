@@ -1,0 +1,72 @@
+# owner: agent
+[project]
+name = "card-fraud-detection-system"
+version = "0.1.0"
+description = "Real-time card fraud detection: rule vs LightGBM vs a small transformer, served with FastAPI + Redis, deployed on GCP with Terraform."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pyarrow>=17",
+    "pydantic>=2.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "fraud"
+
+# Groups are installed gate by gate ("small before big").
+#   G0/G1: dev (default)        uv sync
+#   G2:    + ml                 uv sync --group ml
+#   G3:    + serve              uv sync --group ml --group serve
+#   G4:    + seq                uv sync --group ml --group serve --group seq
+#   G5/G6: + cloud, load        uv sync --all-groups
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+ml = ["scikit-learn>=1.5", "lightgbm>=4.5", "shap>=0.46", "mlflow>=2.16"]
+seq = ["torch>=2.7"]
+serve = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "redis>=5",
+    "psycopg[binary]>=3.2",
+    "testcontainers[postgres,redis]>=4.8",
+]
+load = ["locust>=2.31"]
+cloud = ["google-cloud-bigquery>=3.25", "google-cloud-storage>=2.18"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+# Windows (your RTX 5070) gets CUDA PyTorch. Linux (CI, Docker image) gets the small CPU build.
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu128", marker = "sys_platform == 'win32'" },
+    { index = "pytorch-cpu", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: needs Docker (real Postgres and Redis)"]
