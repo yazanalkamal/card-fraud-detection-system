@@ -1,4 +1,4 @@
-# owner: me
+# code: agent | decisions: me
 """Training loop for the transformer.
 
 What it must do:
@@ -11,4 +11,5 @@ Rules:
 - The test split is never used here.
 """
 
-# TODO(me) [G4]: write the training loop.
+# DECIDE(me) [G4]: the early-stopping metric and patience.
+# TODO [G4]: the training loop.

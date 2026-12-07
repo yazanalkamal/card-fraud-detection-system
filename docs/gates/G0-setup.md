@@ -27,11 +27,11 @@ Each box needs a proof link (file, ledger row, run, PR) before it is ticked.
 - [ ] Data is in `data/raw/` and the fingerprint check passes.  
   proof: 
 
-## My files (`owner: me`)
+## Decisions I own (each goes into a plan, in my words)
 
-- (none)
+- (none in this gate)
 
-## Agent files (I must explain them, see [[ownership]])
+## Files (Claude writes them after my plan; I review each one)
 
 - `pyproject.toml`
 - `.github/workflows/ci.yml`

@@ -1,4 +1,4 @@
-# owner: me
+# code: agent | decisions: me
 """Card-history features. ONE module, used by training AND by the live service.
 
 Features to build (from the plan):
@@ -25,7 +25,8 @@ import pandas as pd
 
 from fraud.config import HISTORY_LEN
 
-# TODO(me) [G2]: list your feature names. Order matters: the model sees them in this order.
+# DECIDE(me) [G2]: the exact features and their windows (from the 20-row history only).
+# TODO [G2]: list the feature names. Order matters: the model sees them in this order.
 FEATURE_NAMES: list[str] = []
 
 
@@ -36,7 +37,7 @@ def features_for_one(history: pd.DataFrame, payment: dict) -> dict[str, float]:
     payment: the payment being scored right now.
     Returns one value per name in FEATURE_NAMES.
     """
-    # TODO(me) [G2]: implement.
+    # TODO [G2]: implement.
     raise NotImplementedError
 
 
@@ -46,7 +47,7 @@ def features_for_all(df: pd.DataFrame) -> pd.DataFrame:
     df: prepared data, ordered per card (output of data/prepare.py).
     Returns one row per input row and the columns in FEATURE_NAMES.
     """
-    # TODO(me) [G2]: implement. Must match features_for_one exactly.
+    # TODO [G2]: implement. Must match features_for_one exactly.
     raise NotImplementedError
 
 

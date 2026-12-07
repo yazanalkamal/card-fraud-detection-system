@@ -1,4 +1,4 @@
-# owner: me
+# code: agent | decisions: me
 """Pick the decision threshold from money, not from a default 0.5.
 
 What it must do:
@@ -15,6 +15,8 @@ Rules:
 import numpy as np
 import pandas as pd
 
+# DECIDE(me) [G2]: the cost of one missed fraud and the cost of one review.
+
 
 def cost_table(
     y_true: np.ndarray,
@@ -24,11 +26,11 @@ def cost_table(
     cost_review: float,
 ) -> pd.DataFrame:
     """One row per threshold: missed frauds, reviews, total cost."""
-    # TODO(me) [G2]: implement.
+    # TODO [G2]: implement.
     raise NotImplementedError
 
 
 def pick_threshold(table: pd.DataFrame) -> float:
     """Return the threshold with the lowest total cost."""
-    # TODO(me) [G2]: implement.
+    # TODO [G2]: implement.
     raise NotImplementedError

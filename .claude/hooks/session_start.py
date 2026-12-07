@@ -1,9 +1,9 @@
-# owner: agent
+# code: agent
 """SessionStart hook: load the project state into Claude's context.
 
-Reads docs/00-home.md (frontmatter: active_gate, session, next_step) and counts the
-open "TODO(me) [<gate>]" markers. Whatever this prints becomes context for Claude,
-so nothing depends on Claude's memory between sessions.
+Reads docs/00-home.md (frontmatter: active_gate, session, next_step), counts the open
+"DECIDE(me) [<gate>]" and "TODO [<gate>]" markers, and lists open plans.
+Whatever this prints becomes context for Claude, so nothing depends on memory.
 """
 
 import os
@@ -27,8 +27,8 @@ def read_frontmatter(path: Path) -> dict[str, str]:
     return data
 
 
-def open_todos(gate: str) -> list[str]:
-    marker = re.compile(r"TODO\(me\) \[" + re.escape(gate) + r"[\]-]")
+def find_markers(kind: str, gate: str) -> list[str]:
+    marker = re.compile(re.escape(kind) + r" \[" + re.escape(gate) + r"[\]-]")
     hits: list[str] = []
     for d in SCAN_DIRS:
         for path in (ROOT / d).rglob("*"):
@@ -43,21 +43,32 @@ def open_todos(gate: str) -> list[str]:
     return hits
 
 
+def open_plans() -> list[str]:
+    plans = []
+    for plan in sorted((ROOT / "docs" / "plans").glob("P*.md")):
+        status = read_frontmatter(plan).get("status", "?")
+        if status in ("draft", "approved"):
+            plans.append(f"{plan.stem} ({status})")
+    return plans
+
+
 def main() -> int:
     home = ROOT / "docs" / "00-home.md"
     if not home.is_file():
         return 0
     state = read_frontmatter(home)
     gate = state.get("active_gate", "?")
-    session = state.get("session", "0")
-    todos = open_todos(gate)
+    decide = find_markers("DECIDE(me)", gate)
+    todo = find_markers("TODO", gate)
+    plans = open_plans()
 
     print("=== Card fraud workspace: session board ===")
-    print(f"Active gate: {gate}   Sessions so far: {session}")
+    print(f"Active gate: {gate}   Sessions so far: {state.get('session', '0')}")
     print(f"Next step saved last time: {state.get('next_step', '(none)')}")
-    print(f"Open TODO(me) markers in {gate}: {len(todos)}")
-    for hit in todos[:10]:
-        print(f"  - {hit}")
+    print(f"Open DECIDE(me) in {gate}: {len(decide)}   Open TODO in {gate}: {len(todo)}")
+    for hit in decide[:10]:
+        print(f"  - decide: {hit}")
+    print(f"Open plans: {', '.join(plans) if plans else 'none'}")
     print(
         "Instruction for Claude: in your FIRST reply, run the `start` skill: show this board as a "
         "short table, suggest ONE task (usually the saved next step), and follow CLAUDE.md."

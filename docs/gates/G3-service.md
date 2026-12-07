@@ -32,15 +32,23 @@ Each box needs a proof link (file, ledger row, run, PR) before it is ticked.
   proof: 
 - [ ] CI runs the tests, and a PR with a broken change is blocked (PR link).  
   proof: 
+- [ ] Every plan of this gate is done, every file passed review in [[ownership]].  
+  proof: 
+- [ ] Bug drill closed and logged in the [[ledger]].  
+  proof: 
 
-## My files (`owner: me`)
+## Decisions I own (each goes into a plan, in my words)
+
+- [ ] What happens on each failure (model timeout, Redis down)
+- [ ] What the idempotency key is
+- [ ] N users for the p95 check
+- [ ] What the integration tests check
+
+## Files (Claude writes them after my plan; I review each one)
 
 - `src/fraud/serving/scoring.py`
 - `tests/integration/test_idempotency.py`
 - `tests/integration/test_fallback.py`
-
-## Agent files (I must explain them, see [[ownership]])
-
 - `serving/app.py`, `schemas.py`, `history_store.py`, `request_log.py`
 - `replay/seed_redis.py`, `replay/replay.py`
 - `docker/Dockerfile`, `docker/compose.yaml`

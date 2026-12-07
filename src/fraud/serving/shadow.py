@@ -1,4 +1,4 @@
-# owner: me
+# code: agent | decisions: me
 """Shadow mode: the model that did NOT ship scores the same requests silently.
 
 What it must do:
@@ -7,4 +7,5 @@ What it must do:
 - Save both decisions so you can build the shadow comparison table.
 """
 
-# TODO(me) [G6]: design and implement.
+# DECIDE(me) [G6]: which model runs in shadow, and what is saved.
+# TODO [G6]: implement.

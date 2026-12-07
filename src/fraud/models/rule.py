@@ -1,4 +1,4 @@
-# owner: me
+# code: agent | decisions: me
 """Baseline 2a: a hand-written rule.
 
 What it must do:
@@ -14,8 +14,10 @@ Rules:
 import numpy as np
 import pandas as pd
 
+# DECIDE(me) [G2]: the rule, and what it does when the card history is missing.
+
 
 def score(features: pd.DataFrame) -> np.ndarray:
     """Return one score per row."""
-    # TODO(me) [G2]: implement.
+    # TODO [G2]: implement.
     raise NotImplementedError

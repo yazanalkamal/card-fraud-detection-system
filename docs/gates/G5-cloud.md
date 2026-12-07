@@ -34,14 +34,22 @@ Each box needs a proof link (file, ledger row, run, PR) before it is ticked.
   proof: 
 - [ ] Decision: managed services vs cheaper options (with numbers).  
   proof: 
+- [ ] Every plan of this gate is done, every file passed review in [[ownership]].  
+  proof: 
+- [ ] Bug drill closed and logged in the [[ledger]].  
+  proof: 
 
-## My files (`owner: me`)
+## Decisions I own (each goes into a plan, in my words)
+
+- [ ] The roles of each service account, and why
+- [ ] Cloud Run settings (min instances, concurrency, memory)
+- [ ] Managed services vs cheaper options
+- [ ] How a rollback is done
+
+## Files (Claude writes them after my plan; I review each one)
 
 - `infra/bootstrap/main.tf`
 - `infra/main/registry.tf`, `storage.tf`, `run.tf`, `iam.tf`, `secrets.tf`
-
-## Agent files (I must explain them, see [[ownership]])
-
 - `infra/*/providers.tf`, `variables.tf`, `backend.tf`
 - `.github/workflows/deploy.yml`
 

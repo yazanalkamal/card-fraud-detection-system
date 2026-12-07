@@ -31,8 +31,22 @@ Each box needs a proof link (file, ledger row, run, PR) before it is ticked.
   proof: 
 - [ ] Metric test passes: my fraud caught == official evaluate.py.  
   proof: 
+- [ ] Every plan of this gate is done, every file passed review in [[ownership]].  
+  proof: 
+- [ ] Bug drill closed and logged in the [[ledger]].  
+  proof: 
 
-## My files (`owner: me`)
+## Decisions I own (each goes into a plan, in my words)
+
+- [ ] What counts as fraud for training, and which rows count when scoring
+- [ ] The features and their windows (20-row history only)
+- [ ] The rule, and what it does without history
+- [ ] How LightGBM handles the class balance
+- [ ] The primary metric
+- [ ] Cost of a missed fraud vs cost of a review (sets the threshold)
+- [ ] What the parity test and the metric test check
+
+## Files (Claude writes them after my plan; I review each one)
 
 - `src/fraud/data/labels.py`
 - `src/fraud/features/card_history.py`
@@ -42,9 +56,6 @@ Each box needs a proof link (file, ledger row, run, PR) before it is ticked.
 - `src/fraud/eval/threshold.py`
 - `tests/unit/test_features_parity.py`
 - `tests/unit/test_metrics_official.py`
-
-## Agent files (I must explain them, see [[ownership]])
-
 - `src/fraud/pipelines/train_lgbm.py`
 - `src/fraud/eval/shap_report.py`
 

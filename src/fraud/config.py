@@ -1,4 +1,4 @@
-# owner: agent
+# code: agent
 """Project paths and constants shared by every module.
 
 Only paths and fixed numbers live here. No logic.

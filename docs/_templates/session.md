@@ -7,15 +7,20 @@ gate:
 
 **Goal (one task):**
 
-| Step | I expected | It did |
-|---|---|---|
-| | | |
+**Plan:** (link to P###, or "no code today")
 
-## Tries (hint ladder)
+## Predictions
 
-| TODO | Tries | Hint given | Answer given |
+| What ran | I expected | It did | Right? |
 |---|---|---|---|
 
-## Learned
+## Reviews and debugging
+
+| File or error | Result | Ledger row |
+|---|---|---|
+
+## Review summaries (my words)
+
+## Learned (my words)
 
 ## Next step (one)

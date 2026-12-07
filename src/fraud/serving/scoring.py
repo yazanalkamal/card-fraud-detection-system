@@ -1,4 +1,4 @@
-# owner: me
+# code: agent | decisions: me
 """Scoring logic of the live service: from a payment to "pass" or "review".
 
 What it must do:
@@ -20,10 +20,9 @@ Decision = Literal["pass", "review"]
 
 def decide(score: float, threshold: float) -> Decision:
     """Return "review" or "pass" for one score."""
-    # TODO(me) [G3]: implement.
+    # TODO [G3]: implement.
     raise NotImplementedError
 
 
-# TODO(me) [G3]: write the function that scores one payment with fallbacks.
-# Decide its inputs and outputs yourself. Hint for the shape: what does app.py
-# need back, and what can fail on the way?
+# DECIDE(me) [G3]: what happens on each failure (model timeout, Redis down).
+# TODO [G3]: the function that scores one payment with fallbacks.

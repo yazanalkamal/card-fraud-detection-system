@@ -1,8 +1,12 @@
-# owner: agent
+# code: agent
 """Repo rules that must always hold. These run in CI from Gate 0.
 
-1. Every Python and Terraform file says who owns it on its first line.
-2. Every module in the `fraud` package can be imported.
+1. Every Python and Terraform file has a header tag on its first line (D003):
+   "# code: agent" or, when the file carries the user's decisions,
+   "# code: agent | decisions: me".
+2. A file with "decisions: me" holds at least one DECIDE(me) marker until the decisions
+   are made, so the user's choices are never silently invented by the agent.
+3. Every module in the `fraud` package can be imported.
 """
 
 import importlib
@@ -24,13 +28,27 @@ def code_files() -> list[Path]:
     return files
 
 
-def test_every_code_file_has_an_owner_header():
+HEADERS = ("# code: agent", "# code: agent | decisions: me")
+
+
+def test_every_code_file_has_a_header_tag():
     missing = []
     for path in code_files():
         first_line = path.read_text(encoding="utf-8").splitlines()[:1]
-        if first_line not in (["# owner: me"], ["# owner: agent"]):
+        if not first_line or first_line[0] not in HEADERS:
             missing.append(str(path.relative_to(ROOT)))
-    assert missing == [], f"Files without '# owner: me' or '# owner: agent': {missing}"
+    assert missing == [], f"Files without a header tag {HEADERS}: {missing}"
+
+
+def test_decision_files_mark_open_decisions_or_link_a_plan():
+    # A decision file must show where the decision lives: an open DECIDE(me) marker,
+    # or (once decided) a "Decided in: P###" line that points to the user's plan.
+    bad = []
+    for path in code_files():
+        text = path.read_text(encoding="utf-8")
+        if text.startswith(HEADERS[1]) and "DECIDE(me)" not in text and "Decided in: P" not in text:
+            bad.append(str(path.relative_to(ROOT)))
+    assert bad == [], f"Decision files with no DECIDE(me) marker and no 'Decided in: P###': {bad}"
 
 
 def test_every_module_imports():

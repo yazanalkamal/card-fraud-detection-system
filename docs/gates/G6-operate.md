@@ -31,16 +31,24 @@ Each box needs a proof link (file, ledger row, run, PR) before it is ticked.
   proof: 
 - [ ] One-page postmortem.  
   proof: 
+- [ ] Every plan of this gate is done, every file passed review in [[ownership]].  
+  proof: 
+- [ ] Bug drill closed and logged in the [[ledger]].  
+  proof: 
 
-## My files (`owner: me`)
+## Decisions I own (each goes into a plan, in my words)
+
+- [ ] The load shape for the load test
+- [ ] The drift windows and PSI bins
+- [ ] Alert thresholds (error rate, p95)
+- [ ] What to break on purpose
+
+## Files (Claude writes them after my plan; I review each one)
 
 - `src/fraud/serving/shadow.py`
 - `src/fraud/drift/psi.py`
 - `tests/unit/test_psi.py`
 - `infra/main/monitoring.tf`, `bigquery.tf`
-
-## Agent files (I must explain them, see [[ownership]])
-
 - `loadtest/locustfile.py` (live target)
 
 ## Concepts I learn here (just in time)

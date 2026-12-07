@@ -1,4 +1,4 @@
-# owner: me
+# code: agent | decisions: me
 """Train, validation and test split, using the dataset's official `split` column.
 
 What it must do:
@@ -14,20 +14,22 @@ Rules:
 
 import pandas as pd
 
+# DECIDE(me) [G1]: which checks prove the split is a clean time split.
+
 
 def get_split(df: pd.DataFrame, name: str) -> pd.DataFrame:
     """Return the rows whose split is `name` (train, validation or test)."""
-    # TODO(me) [G1]: implement.
+    # TODO [G1]: implement.
     raise NotImplementedError
 
 
 def check_split(df: pd.DataFrame) -> None:
     """Raise an error if the split is not a clean time split. Return None if it is."""
-    # TODO(me) [G1]: implement.
+    # TODO [G1]: implement.
     raise NotImplementedError
 
 
 def save_split(df: pd.DataFrame) -> None:
     """Save the split to data/processed/ so every gate reads the same rows."""
-    # TODO(me) [G1]: implement.
+    # TODO [G1]: implement.
     raise NotImplementedError

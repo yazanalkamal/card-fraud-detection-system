@@ -1,4 +1,4 @@
-# owner: me
+# code: agent | decisions: me
 """Order the data per card and handle the 5 data problems you found.
 
 What it must do:
@@ -15,14 +15,17 @@ Rules:
 
 import pandas as pd
 
+# DECIDE(me) [G1]: the tie-break for equal timestamps, and how each problem P1..P5
+# is handled.
+
 
 def order_per_card(df: pd.DataFrame) -> pd.DataFrame:
     """Return the rows ordered per card, oldest first, with a stable tie-break."""
-    # TODO(me) [G1]: implement.
+    # TODO [G1]: implement.
     raise NotImplementedError
 
 
 def fix_data_problems(df: pd.DataFrame) -> pd.DataFrame:
     """Apply your handling for problems P1..P5. One small step per problem."""
-    # TODO(me) [G1]: implement.
+    # TODO [G1]: implement.
     raise NotImplementedError

@@ -1,6 +1,6 @@
-# owner: agent
+# code: agent
 """Locust load test: users send replay traffic to POST /score; report p95.
 
-Status: not written yet. The agent writes this in G3.
-You must be able to explain it before it counts (see docs/ownership.md).
+Status: not written yet (G3).
+Written after your plan. Accepted after your review (docs/ownership.md).
 """

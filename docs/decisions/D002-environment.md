@@ -14,4 +14,4 @@ status: accepted
 | Notes | Obsidian vault = `docs/` | Notes are versioned with the code |
 | GitHub | Public repo on the personal account | CV project, free CI minutes |
 | GCP | One project only for this repo, $20/month budget alert (50/90/100%) | Clean billing, clean destroy |
-| Coding practice | Done in Claude AI, not in this repo | Keeps this repo about the project |
+| Coding practice | Dropped (see [[D003-ownership-change]]) | Practice is now plan, review and debug |

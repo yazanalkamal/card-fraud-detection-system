@@ -24,17 +24,25 @@ Each box needs a proof link (file, ledger row, run, PR) before it is ticked.
   proof: 
 - [ ] Ship decision written (decision note). Any outcome is fine if numbers support it.  
   proof: 
+- [ ] Every plan of this gate is done, every file passed review in [[ownership]].  
+  proof: 
+- [ ] Bug drill closed and logged in the [[ledger]].  
+  proof: 
 
-## My files (`owner: me`)
+## Decisions I own (each goes into a plan, in my words)
+
+- [ ] Sequence inputs and how categories are encoded
+- [ ] Model shape within about 0.5M params
+- [ ] Early-stopping metric and patience
+- [ ] Which model ships, and why
+
+## Files (Claude writes them after my plan; I review each one)
 
 - `src/fraud/models/sequence/dataset.py`
 - `src/fraud/models/sequence/model.py`
 - `src/fraud/models/sequence/train.py`
 - `src/fraud/models/sequence/blend.py` (stretch)
 - `tests/unit/test_sequence.py`
-
-## Agent files (I must explain them, see [[ownership]])
-
 - `src/fraud/pipelines/compare.py`
 
 ## Concepts I learn here (just in time)

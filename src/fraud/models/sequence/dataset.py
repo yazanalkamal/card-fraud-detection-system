@@ -1,4 +1,4 @@
-# owner: me
+# code: agent | decisions: me
 """Turn each card's history into fixed-size sequences for the transformer.
 
 What it must do:
@@ -12,4 +12,5 @@ Rules:
 - Encodings (for merchant, MCC, city...) are learned from TRAIN only.
 """
 
-# TODO(me) [G4]: write the sequence builder and the Dataset class.
+# DECIDE(me) [G4]: which fields go in, and how categories are encoded.
+# TODO [G4]: the sequence builder and the Dataset class.

@@ -1,4 +1,4 @@
-# owner: me
+# code: agent | decisions: me
 """Baseline 2b: LightGBM on the card-history features.
 
 What it must do:
@@ -15,6 +15,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+# DECIDE(me) [G2]: how to handle the class balance, and which params to tune.
+
 
 def train(
     x_train: pd.DataFrame,
@@ -24,11 +26,11 @@ def train(
     params: dict[str, Any],
 ) -> Any:
     """Train and return a LightGBM model."""
-    # TODO(me) [G2]: implement.
+    # TODO [G2]: implement.
     raise NotImplementedError
 
 
 def predict(model: Any, x: pd.DataFrame) -> np.ndarray:
     """Return one score per row."""
-    # TODO(me) [G2]: implement.
+    # TODO [G2]: implement.
     raise NotImplementedError

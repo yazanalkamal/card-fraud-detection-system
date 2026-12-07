@@ -27,16 +27,24 @@ Each box needs a proof link (file, ledger row, run, PR) before it is ticked.
   proof: 
 - [ ] The split is saved in `data/processed/`.  
   proof: 
+- [ ] Every plan of this gate is done, every file passed review in [[ownership]].  
+  proof: 
+- [ ] Bug drill closed and logged in the [[ledger]].  
+  proof: 
 
-## My files (`owner: me`)
+## Decisions I own (each goes into a plan, in my words)
+
+- [ ] The role of each of the 19 columns
+- [ ] The 5 data problems, and how each is handled
+- [ ] The tie-break when two transactions of a card have the same timestamp
+- [ ] Which checks prove the split is a clean time split
+
+## Files (Claude writes them after my plan; I review each one)
 
 - `src/fraud/data/columns.py`
 - `src/fraud/data/prepare.py`
 - `src/fraud/data/split.py`
 - `tests/unit/test_split.py`
-
-## Agent files (I must explain them, see [[ownership]])
-
 - `src/fraud/data/load.py`
 
 ## Concepts I learn here (just in time)

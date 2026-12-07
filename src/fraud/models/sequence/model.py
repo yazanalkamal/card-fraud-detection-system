@@ -1,4 +1,4 @@
-# owner: me
+# code: agent | decisions: me
 """A small transformer over a card's last 20 transactions.
 
 Target size: 2 layers, about 0.5M parameters.
@@ -13,4 +13,5 @@ Rules:
 - Must run on CPU for serving. Measure latency per request.
 """
 
-# TODO(me) [G4]: write the model class.
+# DECIDE(me) [G4]: the shape (layers, width, heads) within about 0.5M params.
+# TODO [G4]: the model class.

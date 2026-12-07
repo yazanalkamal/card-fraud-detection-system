@@ -1,6 +1,6 @@
 ---
 active_gate: G0
-session: 0
+session: 1
 next_step: "Finish Gate 0: create the GCP project and the budget alert, then download the data."
 ---
 
@@ -35,7 +35,8 @@ The project goes on the CV only when ALL are true:
 
 | What | Where |
 |---|---|
-| Every measured number | [[ledger]] |
+| Every measured number + my scoreboard | [[ledger]] |
+| My plans | `plans/` |
 | Decisions | `decisions/` |
 | What I learned | `learn/` ([[learn/_index]]) |
 | Session logs | `sessions/` |

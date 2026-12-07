@@ -1,4 +1,4 @@
-# owner: agent
+# code: agent
 # Runs on every push to main and every pull request.
 # Gate 3 adds branch protection so a red run blocks the merge.
 name: ci

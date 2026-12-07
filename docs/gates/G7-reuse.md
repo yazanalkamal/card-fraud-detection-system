@@ -21,14 +21,19 @@ Each box needs a proof link (file, ledger row, run, PR) before it is ticked.
   proof: 
 - [ ] What had to change in the code, written down.  
   proof: 
+- [ ] Every plan of this gate is done, every file passed review in [[ownership]].  
+  proof: 
+- [ ] Bug drill closed and logged in the [[ledger]].  
+  proof: 
 
-## My files (`owner: me`)
+## Decisions I own (each goes into a plan, in my words)
+
+- [ ] The dataset
+- [ ] What 'next item' means there
+
+## Files (Claude writes them after my plan; I review each one)
 
 - Files created when this gate opens.
-
-## Agent files (I must explain them, see [[ownership]])
-
-- (none)
 
 ## Concepts I learn here (just in time)
 

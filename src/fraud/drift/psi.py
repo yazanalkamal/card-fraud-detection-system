@@ -1,4 +1,4 @@
-# owner: me
+# code: agent | decisions: me
 """Drift: how much a feature changed between two time windows (PSI).
 
 What it must do:
@@ -9,14 +9,16 @@ What it must do:
 import numpy as np
 import pandas as pd
 
+# DECIDE(me) [G6]: the bins and the two time windows.
+
 
 def psi(reference: np.ndarray, current: np.ndarray, bins: int = 10) -> float:
     """Population Stability Index of one feature."""
-    # TODO(me) [G6]: implement.
+    # TODO [G6]: implement.
     raise NotImplementedError
 
 
 def top_drifted(reference: pd.DataFrame, current: pd.DataFrame, top: int = 10) -> pd.DataFrame:
     """Features ranked by PSI, highest first."""
-    # TODO(me) [G6]: implement.
+    # TODO [G6]: implement.
     raise NotImplementedError

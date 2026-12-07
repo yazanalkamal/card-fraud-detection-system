@@ -1,2 +1,2 @@
-# owner: agent
+# code: agent
 # Local stack: service + Redis + Postgres, one command. Not written yet (G3).

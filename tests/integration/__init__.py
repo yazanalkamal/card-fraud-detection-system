@@ -1,2 +1,2 @@
-# owner: agent
+# code: agent
 """Integration tests."""

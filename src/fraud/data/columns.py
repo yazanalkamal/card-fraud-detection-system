@@ -1,4 +1,4 @@
-# owner: me
+# code: agent | decisions: me
 """Column roles for CardHistory-Fraud (19 columns).
 
 What it must do:
@@ -18,11 +18,12 @@ from typing import Literal
 
 Role = Literal["target", "input", "leakage", "id", "ignore"]
 
-# TODO(me) [G1]: add all 19 columns, each with a role and a one-line reason.
+# DECIDE(me) [G1]: the role of each of the 19 columns, with a one-line reason.
+# TODO [G1]: fill COLUMN_ROLES from that decision.
 COLUMN_ROLES: dict[str, Role] = {}
 
 
 def columns_with_role(role: Role) -> list[str]:
     """Return the names of the columns that have this role, in a stable order."""
-    # TODO(me) [G1]: implement.
+    # TODO [G1]: implement.
     raise NotImplementedError

@@ -1,3 +1,3 @@
-# owner: agent
+# code: agent
 # Inputs: project id, region, image tag.
-# Status: not written yet. The agent writes this in G5.
+# Status: not written yet (G5). Written after your plan, accepted after your review.
