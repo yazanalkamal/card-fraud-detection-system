@@ -12,8 +12,8 @@ and explained it in my own words. The CV gate needs every WRITTEN row to be ✅.
 | `.claude/hooks/prompt_router.py` | G0 | written |  | ⬜ |
 | `.claude/hooks/session_start.py` | G0 | written |  | ⬜ |
 | `.github/workflows/ci.yml` | G0 | written |  | ⬜ |
-| `docker/Dockerfile` | G0 | written |  | ⬜ |
-| `docker/compose.yaml` | G0 | written |  | ⬜ |
+| `docker/Dockerfile` | G3 | stub |  | ⬜ |
+| `docker/compose.yaml` | G3 | stub |  | ⬜ |
 | `infra/bootstrap/providers.tf` | G0 | stub |  | ⬜ |
 | `infra/bootstrap/variables.tf` | G0 | stub |  | ⬜ |
 | `infra/main/backend.tf` | G0 | stub |  | ⬜ |
@@ -22,7 +22,8 @@ and explained it in my own words. The CV gate needs every WRITTEN row to be ✅.
 | `loadtest/locustfile.py` | G0 | stub |  | ⬜ |
 | `pyproject.toml` | G0 | written |  | ⬜ |
 | `src/fraud/config.py` | G0 | written |  | ⬜ |
-| `src/fraud/data/fingerprint.py` | G0 | stub |  | ⬜ |
+| `src/fraud/data/fingerprint.py` | G0 | written | yes (P001) | ✅ [[S002]] |
+| `tests/unit/test_fingerprint.py` | G0 | written | yes (P001) | ✅ [[S002]] |
 | `src/fraud/data/load.py` | G0 | stub |  | ⬜ |
 | `src/fraud/eval/shap_report.py` | G0 | stub |  | ⬜ |
 | `src/fraud/pipelines/compare.py` | G0 | stub |  | ⬜ |

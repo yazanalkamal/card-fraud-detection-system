@@ -1,7 +1,7 @@
 ---
 active_gate: G0
-session: 1
-next_step: "Finish Gate 0: create the GCP project and the budget alert, then download the data."
+session: 2
+next_step: "Decide if the hooks get reviewed, then review src/fraud/config.py (first of the 5 files that close G0)."
 ---
 
 # Home
@@ -35,6 +35,7 @@ The project goes on the CV only when ALL are true:
 
 | What | Where |
 |---|---|
+| The whole system on one page (start here) | [[01-project-map]] |
 | Every measured number + my scoreboard | [[ledger]] |
 | My plans | `plans/` |
 | Decisions | `decisions/` |
